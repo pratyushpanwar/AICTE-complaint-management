@@ -1,0 +1,27 @@
+{
+  "name": "aicte-complaints",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace client\" \"npm run dev --workspace server\"",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "build": "npm run build --workspace client",
+    "db:schema": "psql -d aicte_complaints -v ON_ERROR_STOP=1 -f server/schema.sql",
+    "db:migrate:overlap-review": "node server/scripts/migrate-overlap-review.js",
+    "db:migrate:overlap-coordinator": "node server/scripts/migrate-overlap-coordinator.js",
+    "db:migrate:event-notifications": "node server/scripts/migrate-event-notifications.js",
+    "db:seed": "npm run seed --workspace server",
+    "auth:reset-demo": "npm run reset-demo-passwords --workspace server",
+    "test:auth": "npm run test:auth --workspace server",
+    "test:history": "npm run test:history --workspace server",
+    "test:overlap": "npm run test:overlap --workspace server",
+    "test:notifications": "npm run test:notifications --workspace server",
+    "test:sla": "npm run test:sla --workspace server",
+    "test:dashboard": "npm run test:dashboard --workspace server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
